@@ -1,6 +1,6 @@
 module github.com/influxdata/chronograf
 
-go 1.26.10
+go 1.26.11
 
 require (
 	github.com/NYTimes/gziphandler v1.1.1
