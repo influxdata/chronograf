@@ -1,3 +1,15 @@
+## v1.11.9 [2026-12-04]
+
+### Security Fixes
+
+1. [#6280](https://github.com/influxdata/chronograf/pull/6280): Upgrade Go to 1.26.11, `golang.org/x/net` to 0.62.0, and `golang.org/x/crypto` to 0.59.0.
+
+### Other
+
+1. [#6277](https://github.com/influxdata/chronograf/pull/6277): Upgrade the development dependency `http-proxy-middleware` to 2.0.12.
+1. [#6278](https://github.com/influxdata/chronograf/pull/6278): Upgrade `ws` to 8.23.1.
+1. [#6279](https://github.com/influxdata/chronograf/pull/6279): Upgrade `cross-spawn` to 6.0.10.
+
 ## v1.11.8 [2026-11-25]
 
 ### Bug Fixes
