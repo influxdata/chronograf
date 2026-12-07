@@ -69,6 +69,13 @@ describe('kapacitor.utils.alertMessageValidation', () => {
         expect(isValid).toEqual(true)
       })
     })
+    it('accepts message calling methods on the alert time (#6005)', () => {
+      const isValid = isValidMessage(
+        'Doorbell  {{ .Time.Local.Format "15:04:05 MST" }}'
+      )
+
+      expect(isValid).toEqual(true)
+    })
   })
 
   describe('isValidTemplate', () => {
@@ -102,6 +109,39 @@ describe('kapacitor.utils.alertMessageValidation', () => {
 
     it('is False for distorted version of tags', () => {
       const isValid = isValidTemplate('(indeasdfx .Tags "lalala")')
+
+      expect(isValid).toEqual(false)
+    })
+
+    it('is True for a method chain on .Time with a quoted argument (#6005)', () => {
+      const isValid = isValidTemplate('.Time.Local.Format "15:04:05 MST"')
+
+      expect(isValid).toEqual(true)
+    })
+    it('is True for a method chain on .Time with and without arguments (#6005)', () => {
+      const templates = [
+        '.Time.Format "2006-01-02"',
+        '.Time.UTC.Format "15:04"',
+        '.Time.Local',
+        '.Time.Unix',
+        '.Time.Local.Format "15:04" ',
+      ]
+      templates.forEach(t => {
+        expect(isValidTemplate(t.trim())).toEqual(true)
+      })
+    })
+    it('is True for a global function followed by a method chain on .Time (#6005)', () => {
+      const isValid = isValidTemplate('print .Time.Local.Format "15:04"')
+
+      expect(isValid).toEqual(true)
+    })
+    it('is False for a misspelled variable followed by a method chain (#6005)', () => {
+      const isValid = isValidTemplate('.Tiem.Local.Format "x"')
+
+      expect(isValid).toEqual(false)
+    })
+    it('is False for a method chain on .Time with an unquoted argument (#6005)', () => {
+      const isValid = isValidTemplate('.Time.Local.Format 15:04')
 
       expect(isValid).toEqual(false)
     })
