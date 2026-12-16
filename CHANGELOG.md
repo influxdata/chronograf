@@ -1,3 +1,9 @@
+## v1.11.10 [unreleased]
+
+### Bug Fixes
+
+1. [#6282](https://github.com/influxdata/chronograf/pull/6282): Accept method calls on the alert time, such as `{{ .Time.Local.Format "15:04" }}`, in alert rule message templates.
+
 ## v1.11.9 [2026-12-04]
 
 ### Security Fixes

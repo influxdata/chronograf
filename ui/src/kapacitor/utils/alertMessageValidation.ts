@@ -34,6 +34,8 @@ export const isValidTemplate = (template: string): boolean => {
   const rangeRegex = /(range .+)/
   const blockRegex = /(block .+)/
   const withRegex = /(with .+)/
+  // method chain on the alert time, e.g. .Time.Local.Format "15:04"
+  const timeChainRegex = /^\.Time(?:\.[A-Za-z_]\w*(?:\s+"[^"]*")?)+$/
 
   const regexpTests =
     fieldsRegex.test(template) ||
@@ -41,7 +43,8 @@ export const isValidTemplate = (template: string): boolean => {
     ifRegex.test(template) ||
     rangeRegex.test(template) ||
     blockRegex.test(template) ||
-    withRegex.test(template)
+    withRegex.test(template) ||
+    timeChainRegex.test(template)
   if (regexpTests) {
     return true
   }
